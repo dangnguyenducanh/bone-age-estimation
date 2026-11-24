@@ -1,0 +1,7 @@
+numpy==2.4.6
+pandas==2.3.3
+scikit-learn==1.9.1
+opencv-python-headless==5.1.0.95
+torch==2.14.1
+torchvision==0.29.1
+kaggle==2.2.5

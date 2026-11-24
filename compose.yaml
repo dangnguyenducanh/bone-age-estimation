@@ -1,0 +1,22 @@
+# docker compose up -d --build     start training in the background
+# docker compose logs -f           watch progress
+# runs as uid:gid 1000 unless set:  HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose up -d --build
+services:
+  train:
+    build: .
+    image: bone-age-estimation:train
+    container_name: bone-age-estimation-train
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: ["sh", "-c", "python src/baseline.py && python src/train.py --run-dir runs/full"]
+    restart: on-failure:5   # crash -> restart; training resumes from runs/full/last.pt
+    shm_size: 8gb           # DataLoader workers
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

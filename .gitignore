@@ -1,0 +1,10 @@
+data/
+runs/
+__pycache__/
+*.pt
+.ipynb_checkpoints/
+# medical images are licensed research data: never commit them
+*.dcm
+*.avi
+*.png
+!docs/img/*.png

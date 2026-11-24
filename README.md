@@ -9,12 +9,18 @@ Full spec, protocol and the reasoning behind each choice are in [docs/spec.md](d
 
 | Model | Test MAE (months) | Boys | Girls |
 |---|---|---|---|
-| Train mean (baseline) | _TBD_ | | |
-| Train mean per sex (baseline) | _TBD_ | | |
-| ResNet-50 + sex | _TBD_ | | |
+| Train mean (baseline) | 33.68 | 35.81 | 31.17 |
+| Train mean per sex (baseline) | 32.34 | 33.51 | 30.97 |
+| **ResNet-50 + sex** | **6.69** | **6.55** | **6.85** |
 | RSNA 2017 challenge winner (different test set) | 4.2 | | |
 
+Test is 1,262 held-out children. The CNN cuts the error by 79% against the per-sex baseline. Bias is
++0.6 months. Error is highest under 2 years (9.1 months) and between 5 and 10 years (8.3), and lowest
+from 10 years up (5.5–5.8).
+
 Every run appends its rows to `runs/results.csv`.
+
+![Predicted vs radiologist bone age on the test set, by sex](docs/img/pred_vs_true.png)
 
 ## Quickstart
 
@@ -24,6 +30,7 @@ pip install -r requirements.txt
 python src/data.py                  # self-check
 python src/baseline.py              # mean / per-sex mean baselines
 python src/train.py --run-dir runs/full
+python src/plot.py runs/full          # README figure
 ```
 
 ### Train in Docker

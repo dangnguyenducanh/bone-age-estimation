@@ -1,6 +1,6 @@
 # Spec: Bone Age From Hand X-Rays
 
-Status: draft, 2026-11-25. Data downloaded, code runs. Results go into the tables below as runs finish.
+Status: 2026-11-25. Baselines and the full 25-epoch run done (Docker, no restarts).
 
 ## Goal
 
@@ -49,15 +49,23 @@ The baselines to beat are the training mean, and the training mean for each sex.
 
 | Model | Split | MAE all | MAE boys | MAE girls |
 |---|---|---|---|---|
-| Train mean | test | _TBD_ | | |
-| Train mean per sex | test | _TBD_ | | |
-| ResNet-50 + sex | test | _TBD_ | | |
+| Train mean | test | 33.68 | 35.81 | 31.17 |
+| Train mean per sex | test | 32.34 | 33.51 | 30.97 |
+| ResNet-50 + sex (runs/full, best val 6.09) | test | 6.69 | 6.55 | 6.85 |
+
+Test MAE by true bone age: ≤2 y 9.1 · 2–5 y 6.6 · 5–10 y 8.3 · 10–14 y 5.8 · 14+ y 5.5 months. Mean bias
+is +0.6 months. The largest errors are id 2531 (204 → 160.8), id 4243 (90 → 129.9) and id 9098 (96 → 133.8),
+the first cases to review for image quality or label issues.
+
+Next steps that the challenge winners used: higher resolution (more than 512), test-time augmentation,
+and an ensemble.
 
 ## Done criteria
 
 - [x] Data downloaded. Self-check covers padding geometry and a disjoint, complete split.
-- [ ] Baselines and model in `runs/results.csv`.
-- [ ] Error plot: predicted vs true by sex, and the worst 10 cases reviewed.
+- [x] Baselines and model in `runs/results.csv`.
+- [x] Error plot: predicted vs true by sex (`docs/img/pred_vs_true.png`).
+- [ ] Review the worst 10 test cases.
 
 ## Risks
 
